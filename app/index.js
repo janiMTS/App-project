@@ -1,54 +1,56 @@
-// app/index.js - Main screen of the Campus Bites Cafe app
+// app/index.js
+// Main screen: shows the cafe name and all menu items in a FlatList
 import { View, Text, FlatList, StyleSheet } from 'react-native';
 
-// --- Menu data ---
-// Each item has an id, name, price, and optional details
+// --- Menu data array ---
+// Each item has id (string), name, price, and optional details
 const menu = [
   { id: '1', name: 'Chicken Burger',   price: 350, details: 'Grilled chicken with sauce' },
-  { id: '2', name: 'French Fries',     price: 120 },                           // no details
+  { id: '2', name: 'French Fries',     price: 120 },
   { id: '3', name: 'Chicken Sandwich', price: 220, details: 'Served with ketchup' },
-  { id: '4', name: 'Samosa',           price: 60 },                            // no details
+  { id: '4', name: 'Samosa',           price: 60 },
   { id: '5', name: 'Cold Drink',       price: 100, details: '300ml chilled bottle' },
 ];
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      {/* Cafe heading */}
+
+      {/* Cafe name heading */}
       <Text style={styles.heading}>Campus Bites Cafe</Text>
 
-      {/* Item count — uses menu.length so it updates if the array changes */}
+      {/* Item count — menu.length gives the number automatically */}
       <Text style={styles.count}>
-        {menu.length > 0 ? `${menu.length} items on the menu` : '0 items on the menu'}
+        {menu.length} items on the menu
       </Text>
 
-      {/* FlatList renders each menu item as a row */}
+      {/* FlatList renders the menu array as a scrollable list */}
       <FlatList
-        data={menu}                              // the array of items
-        keyExtractor={(item) => item.id}         // unique key for each row
+        data={menu}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          // Simple text row for now — replaced by MenuCard in Q2
           <View style={styles.row}>
             <Text style={styles.itemName}>{item.name}</Text>
             <Text style={styles.itemPrice}>Rs. {item.price}</Text>
           </View>
         )}
-        // Shown when the data array is empty
         ListEmptyComponent={
+          // This text shows only when menu array is empty
           <Text style={styles.emptyText}>No items found</Text>
         }
       />
+
     </View>
   );
 }
 
-// All styles defined with StyleSheet.create — no inline objects
+// All styles use StyleSheet.create — no inline style objects allowed
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFF8F0',
     paddingHorizontal: 16,
-    paddingTop: 16,
+    paddingTop: 50,
   },
   heading: {
     fontSize: 26,
@@ -61,16 +63,16 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#666',
     textAlign: 'center',
-    marginBottom: 12,
+    marginBottom: 14,
   },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
     backgroundColor: '#fff',
-    marginBottom: 6,
-    borderRadius: 6,
+    marginBottom: 8,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: '#ddd',
   },
@@ -85,8 +87,8 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     textAlign: 'center',
-    marginTop: 40,
-    fontSize: 18,
+    marginTop: 60,
+    fontSize: 20,
     color: '#999',
   },
 });

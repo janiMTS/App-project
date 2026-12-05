@@ -1,14 +1,14 @@
-// _layout.js - Root layout for Expo Router
-// This file wraps every screen in the app folder
+// app/_layout.js
+// Root layout: Expo Router needs this file to wrap all screens
 import { Stack } from 'expo-router';
 
 export default function RootLayout() {
+  // Stack shows one screen at a time, like pages in a book
   return (
-    // Stack navigator: shows screens one on top of another
     <Stack>
       <Stack.Screen
         name="index"
-        options={{ title: 'Campus Bites Cafe' }} // title shown in the header
+        options={{ title: 'Campus Bites Cafe' }}
       />
     </Stack>
   );

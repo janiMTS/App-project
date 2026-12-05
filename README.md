@@ -1,26 +1,26 @@
 # Campus Bites Cafe
 
-Assignment 1 – CSI-513 Mobile Application Development  
+Assignment 1 – CSI-513 Mobile Application Development
 BS 5th Bridging | Individual Work
 
 ## How to Run
 
 ```bash
 npm install
-npx expo start
+npx expo start --clear
 ```
 
-Scan the QR code with the Expo Go app on your phone, or press `w` for web.
+Scan the QR code with the **Expo Go** app on your phone.
 
 ## Features
 
-- Menu screen with 5 food items displayed in a FlatList
+- Menu screen with 5 food items in a FlatList
 - Shows item count using array length
-- Shows "No items found" when the list is empty
-- MenuCard component with name, price, and details (or fallback text)
-- Tap a card to add it to your order (item count + running total)
-- Clear Order button resets everything to zero
-- Part B: written comparison of local and cloud databases
+- Shows "No items found" for an empty array
+- MenuCard component with border, padding, price format, details fallback
+- Tap a card to add to order — running total updates live
+- Clear Order button resets count and total to zero
+- Part B: written database comparison (PartB.md)
 
 ## Repository
 

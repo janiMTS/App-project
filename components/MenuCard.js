@@ -1,5 +1,5 @@
-// components/MenuCard.js - Placeholder created in setup
-// Full implementation comes in Q2
+// components/MenuCard.js
+// Placeholder — full card built in Q2
 import { View, Text, StyleSheet } from 'react-native';
 
 export default function MenuCard({ name, price, details }) {
@@ -23,19 +23,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     backgroundColor: '#fff',
   },
-  name: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-  },
-  price: {
-    fontSize: 15,
-    color: '#B5451B',
-    marginTop: 4,
-  },
-  details: {
-    fontSize: 13,
-    color: '#777',
-    marginTop: 4,
-  },
+  name:    { fontSize: 16, fontWeight: 'bold', color: '#333' },
+  price:   { fontSize: 15, color: '#B5451B', marginTop: 4 },
+  details: { fontSize: 13, color: '#777', marginTop: 4 },
 });
